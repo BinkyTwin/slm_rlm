@@ -1,0 +1,25 @@
+services:
+  slm_rlm:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: slm_rlm
+    volumes:
+      # Mount experiment files for live editing
+      - ../experiments:/app/experiments
+      # Mount results directory for output
+      - ../results:/app/results
+      # Mount figures for visualizations
+      - ../figures:/app/figures
+      # Mount .env file
+      - ../.env:/app/.env:ro
+    env_file:
+      - ../.env
+    stdin_open: true
+    tty: true
+    # Resource limits (optional, adjust as needed)
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G

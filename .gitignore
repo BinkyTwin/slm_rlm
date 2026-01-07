@@ -1,0 +1,26 @@
+# SLM + RLM Experiments
+
+# Environment
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Results (large files)
+results/*.json
+results/logs/*.jsonl
+
+# Docker
+docker/.docker/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Artifacts (keep these local)
+figures/*.png
+figures/*.pdf
